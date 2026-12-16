@@ -38,56 +38,56 @@ $products = [
         'category' => 'Booster Packs',
         'price'    => 280.00,
         'stock'    => 48,
-        'icon'     => '🎴',
+        'image'    => 'images/booster-pack.png',
     ],
     [
         'name'     => 'Booster Bundle (6 Packs)',
         'category' => 'Booster Packs',
         'price'    => 1499.00,
         'stock'    => 5,
-        'icon'     => '🎁',
+        'image'    => 'images/booster-bundle.png',
     ],
     [
         'name'     => 'Elite Trainer Box',
         'category' => 'Boxes',
         'price'    => 2499.75,
         'stock'    => 9,
-        'icon'     => '📦',
+        'image'    => 'images/elite-trainer-box.png',
     ],
     [
         'name'     => 'Charizard ex Holo Card',
         'category' => 'Single Cards',
         'price'    => 2850.00,
         'stock'    => 3,
-        'icon'     => '🔥',
+        'image'    => 'images/charizard-ex.png',
     ],
     [
         'name'     => 'Pikachu VMAX Holo Card',
         'category' => 'Single Cards',
         'price'    => 1650.00,
         'stock'    => 2,
-        'icon'     => '⚡',
+        'image'    => 'images/pikachu-vmax.png',
     ],
     [
         'name'     => 'Mewtwo Battle Starter Deck',
         'category' => 'Decks',
         'price'    => 1350.00,
         'stock'    => 0,
-        'icon'     => '🃏',
+        'image'    => 'images/mewtwo-starter-deck.png',
     ],
     [
-        'name'     => 'Eevee Collector Binder',
+        'name'     => 'Pink Pokemon Binder',
         'category' => 'Accessories',
         'price'    => 899.00,
         'stock'    => 14,
-        'icon'     => '📒',
+        'image'    => 'images/pink-pokemon-binder.png',
     ],
     [
-        'name'     => 'Card Sleeves (65 pcs)',
+        'name'     => 'Card Sleeves (100 pcs)',
         'category' => 'Accessories',
-        'price'    => 199.00,
+        'price'    => 250.00,
         'stock'    => 40,
-        'icon'     => '🛡️',
+        'image'    => 'images/card-sleeves.png',
     ],
 ];
 
@@ -125,6 +125,11 @@ require __DIR__ . '/header.php';
                 <?php foreach ($products as $product): ?>
                     <?php
                     $stock = $product['stock'];
+                    $image = $product['image'];
+
+                    if (!file_exists(__DIR__ . '/' . $image)) {
+                        $image = 'images/placeholder.svg';
+                    }
 
                     if ($stock === 0) {
                         $badgeText  = 'Out of Stock';
@@ -138,7 +143,9 @@ require __DIR__ . '/header.php';
                     }
                     ?>
                     <article class="flex flex-col rounded-2xl border-2 border-transparent bg-white p-5 shadow transition hover:-translate-y-1 hover:border-poke-yellow hover:shadow-xl <?= $stock === 0 ? 'opacity-60' : '' ?>">
-                        <div class="grid h-28 place-items-center rounded-xl bg-gradient-to-br from-poke-yellow/40 to-poke-blue/20 text-5xl"><?= $product['icon'] ?></div>
+                        <div class="rounded-xl bg-gradient-to-br from-poke-yellow/40 to-poke-blue/20 p-3">
+                            <img src="<?= htmlspecialchars($image) ?>" alt="<?= htmlspecialchars($product['name']) ?>" class="h-56 w-full object-contain">
+                        </div>
 
                         <span class="mt-4 w-fit rounded-full bg-poke-blue px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                             <?= htmlspecialchars($product['category']) ?>
